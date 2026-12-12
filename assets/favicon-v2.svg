@@ -1,2 +1,2 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#15171c"/>
-<rect x="5" y="7" width="22" height="5" rx="2" fill="#f78c6c"/><rect x="11" y="14" width="16" height="5" rx="2" fill="#c792ea"/><rect x="17" y="21" width="10" height="5" rx="2" fill="#c792ea" fill-opacity="0.7"/></svg>
+<path d="M7 9.5 L14 16 L7 22.5" fill="none" stroke="#c792ea" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.5" y="19.5" width="10" height="4.2" rx="1.4" fill="#f78c6c"/></svg>
