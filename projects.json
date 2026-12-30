@@ -52,7 +52,7 @@
     ],
     "summary": "project-loan-default-risk.html",
     "finding": "0.737 ROC-AUC",
-    "findingNote": "26.5% default recall at the tested threshold.",
+    "findingNote": "The model flagged 26.5% of defaults at its default threshold.",
     "businessImpact": "Estimate underwriting workload: 1,380 flagged test loans contained 787 defaults.",
     "links": [
       {

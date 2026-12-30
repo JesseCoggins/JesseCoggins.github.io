@@ -90,7 +90,7 @@
 <h2>What the analysis shows</h2>
 <ul><li>The regional report totals $10.31 billion for Sub-Saharan Africa and $10.08 billion for Europe, the two largest modeled profit totals in the dataset. These are dataset aggregations, not profit improvements caused by the database.</li>
 <li>On 100,000 orders, the regional profit report returned seven rows in 89 ms before indexing and 71 ms afterward. Each query was timed once in each condition; repeated runs under comparable conditions would be needed to establish a repeatable speedup.</li>
-<li>The grocery aggregation counts recorded item purchases per member, not shopping visits. The ingredient query finds 772 products; a separately labeled rating-at-least-4 variant finds 574.</li></ul>
+<li>The grocery aggregation counts recorded item purchases per member, not shopping visits. A case-insensitive search for “Butylene Glycol” in ingredient lists matched 772 products, including two where the text appeared within “Polybutylene Glycol.” Of the 772 matches, 574 had a rating of 4 or higher.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
