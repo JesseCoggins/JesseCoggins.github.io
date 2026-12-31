@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Hospital Readmission Analysis — Jesse Coggins</title>
-<meta content="A paired supervised and unsupervised analysis of hospital outcomes, combining discharge-time risk stratification with patient clustering and PCA." name="description"/>
+<meta content="A retrospective study of hospital records tests how strongly completed length of stay drives a readmission classifier and describes three patient groups." name="description"/>
 <meta content="Jesse Coggins" name="author"/>
 <meta content="#15171c" name="theme-color"/>
 <link href="https://jessecoggins.github.io/project-hospital-readmission.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="Hospital Readmission Analysis — Jesse Coggins" property="og:title"/>
-<meta content="A paired supervised and unsupervised analysis of hospital outcomes, combining discharge-time risk stratification with patient clustering and PCA." property="og:description"/>
+<meta content="A retrospective study of hospital records tests how strongly completed length of stay drives a readmission classifier and describes three patient groups." property="og:description"/>
 <meta content="https://jessecoggins.github.io/project-hospital-readmission.html" property="og:url"/>
 <link href="assets/favicon-v2.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/favicon-v2.svg" rel="shortcut icon"/>
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -49,7 +49,7 @@
 <span class="coursework">M.S. coursework</span>
 </div>
 <h1>Hospital Readmission Analysis</h1>
-<p class="detail-lede">A paired supervised and unsupervised analysis of hospital outcomes, combining discharge-time risk stratification with patient clustering and PCA.</p>
+<p class="detail-lede">A retrospective study of hospital records tests how strongly completed length of stay drives a readmission classifier and describes three patient groups.</p>
 <div aria-label="Project tags" class="detail-tags">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Healthcare" class="detail-tag" href="index.html?tag=Healthcare#projects">Healthcare</a>
@@ -64,10 +64,10 @@
 <div class="detail-overview">
 <section aria-labelledby="impact-heading" class="impact-panel">
 <p class="detail-label" id="impact-heading">Business impact</p>
-<p>Combines a discharge-time readmission classifier with patient segments to inform questions about follow-up and hospital service use. The study did not test an intervention.</p>
+<p>Check which information exists when a prediction is requested. This exercise uses data collected during a stay, including the eventual length of stay.</p>
 </section>
 <div aria-label="Key project results" class="detail-metrics">
-<div class="detail-metric"><strong>0.999</strong><span>ROC-AUC at discharge</span></div>
+<div class="detail-metric"><strong>0.999</strong><span>Retrospective ROC-AUC</span></div>
 <div class="detail-metric"><strong>97.9%</strong><span>Held-out classifier accuracy</span></div>
 <div class="detail-metric"><strong>k = 3</strong><span>Patient segments</span></div>
 </div>
@@ -82,13 +82,13 @@
 <p class="detail-label">Approach</p>
 <h2>How the work was done</h2>
 <ul><li>Compared 216 Random Forest parameter combinations with five-fold cross-validation, then evaluated the selected forest on a held-out test set.</li>
-<li>Used the Elbow Method to select three K-Means segments, then applied PCA to inspect cluster separation and profiles.</li></ul>
+<li>Used the elbow plot to choose three K-Means groups. PCA displays them in two dimensions. A separate check repeats the grouping on the five continuous measures alone.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
 <ul><li>The full discharge-time model achieved 97.9% accuracy, 96.3% precision, 98.0% recall, 0.971 F1, and 0.999 ROC-AUC.</li>
-<li>The separate clustering notebook uses 14 features and excludes readmission. One group averaged 9 days and $3,212 in charges per day. Another averaged 60 days and $7,401 per day. The oldest group averaged 74 years, and 95% reported high blood pressure. These profiles do not establish future readmission risk.</li></ul>
+<li>The separate clustering notebook uses 14 features and excludes readmission. One group averaged 9 days and $3,212 in charges per day. Another averaged 60 days and $7,401 per day. The oldest group averaged 74 years, and 95% had high blood pressure recorded. These profiles do not establish future readmission risk.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
@@ -105,7 +105,7 @@
 <a aria-label="Open full-size image: Choosing the number of patient groups" class="project-image-link" href="assets/project-visuals/hospital-elbow.png" rel="noreferrer" target="_blank">
 <img alt="Saved elbow plot from the current 14-feature clustering notebook, with within-cluster variation decreasing from one to ten groups." decoding="async" height="470" loading="lazy" src="assets/project-visuals/hospital-elbow.png" width="713"/>
 </a>
-<figcaption><h3>Choosing the number of patient groups</h3><p>The early reductions in within-group variation informed the choice of three clusters. These groups describe similar records; they do not establish future readmission risk.</p>
+<figcaption><h3>Choosing the number of patient groups</h3><p>The elbow plot summarizes the original 14 inputs. With five continuous measurements alone, the sampled silhouette score favored two groups over three (0.350 versus 0.320). The grouping depends on the inputs and criterion.</p>
 <div class="project-figure-links"><a href="https://github.com/JesseCoggins/hospital-readmission-ml/blob/main/notebooks/readmission_clustering_pca.ipynb" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/hospital-elbow.png" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>
@@ -113,12 +113,12 @@
 <section class="detail-section" id="feature-timing">
 <p class="detail-label">Additional validation</p>
 <h2>Feature timing at discharge</h2>
-<p>Initial_days records completed length of stay, available at discharge. A sensitivity check removes that feature and repeats the selected-model evaluation. ROC-AUC falls from 0.999 to 0.492, near chance. This limits the full model to discharge-time analysis; decisions at admission need a model validated on information available then.</p>
+<p>The course outcome is readmission within a month of release. Completed length of stay alone ranks these test records about as well as the forest, both at 0.999 ROC-AUC after rounding. Without stay length the forest scored 0.492. Service and visit information can also arrive during the stay.</p>
 </section>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>The classifier provides a way to rank records for discharge-time review, while cluster profiles help explore differences in service use. Neither analysis establishes that follow-up will reduce readmissions.</p>
+<p>These results describe the supplied records. An admission-time model would need predictors recorded by admission. Clinical usefulness would require a separate evaluation with later patients.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">

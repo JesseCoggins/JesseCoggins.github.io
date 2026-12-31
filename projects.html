@@ -5,10 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://jessecoggins.github.io/#projects" />
-    <meta http-equiv="refresh" content="0; url=https://jessecoggins.github.io/#projects" />
+    <noscript><meta http-equiv="refresh" content="0; url=/#projects" /></noscript>
     <title>Projects — Jesse Coggins</title>
     <script>
-      window.location.replace("https://jessecoggins.github.io/#projects");
+      const target = new URL("/#projects", location.origin);
+      const incoming = new URLSearchParams(location.search);
+      for (const key of ["q", "area", "tag", "match", "sort"]) {
+        if (incoming.has(key)) target.searchParams.set(key, incoming.get(key));
+      }
+      window.location.replace(target.href);
     </script>
   </head>
   <body>

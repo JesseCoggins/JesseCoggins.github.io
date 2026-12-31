@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -81,15 +81,16 @@
 <section class="detail-section">
 <p class="detail-label">Approach</p>
 <h2>How the work was done</h2>
-<ul><li>Designed a 3NF PostgreSQL schema across Region, Country, ItemType, SalesChannel, and Orders, with a staging-table load from 100,000 sales records.</li>
-<li>Built an analytical layer for quarterly and regional revenue/profit, product performance, and reusable management views using SQL, indexes, CTEs, and subqueries.</li>
+<ul><li>Designed a five-table PostgreSQL schema with order-level pricing across Region, Country, ItemType, SalesChannel, and Orders, with a staging-table load from 100,000 sales records.</li>
+<li>Built separate revenue and profit reports by quarter, region and product, using SQL queries and views.</li>
 <li>Created a parallel MongoDB design for cosmetics and grocery data, using collections, aggregation queries, and indexes for recorded item-purchase activity and product discovery.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
-<ul><li>The regional report totals $10.31 billion for Sub-Saharan Africa and $10.08 billion for Europe, the two largest modeled profit totals in the dataset. These are dataset aggregations, not profit improvements caused by the database.</li>
-<li>On 100,000 orders, the regional profit report returned seven rows in 89 ms before indexing and 71 ms afterward. Each query was timed once in each condition; repeated runs under comparable conditions would be needed to establish a repeatable speedup.</li>
+<ul><li>Sub-Saharan Africa and Europe had the largest recorded profit totals, $10.31 billion and $10.08 billion. Those totals describe sales in the supplied file.</li>
+<li>Repeat loads left 100,000 sales orders, 1,472 cosmetics documents and 38,765 grocery records. Both database loaders check the inputs before importing them.</li>
+<li>On 100,000 orders, the regional profit report returned seven rows in 89 ms before indexing and 71 ms afterward. Each query was timed once per condition. That comparison cannot establish a repeatable speedup.</li>
 <li>The grocery aggregation counts recorded item purchases per member, not shopping visits. A case-insensitive search for “Butylene Glycol” in ingredient lists matched 772 products, including two where the text appeared within “Polybutylene Glycol.” Of the 772 matches, 574 had a rating of 4 or higher.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
@@ -101,7 +102,7 @@
 </a>
 <figcaption>
 <h3>Five tables with shared definitions</h3>
-<p>The relationships give the quarterly, regional and product reports a consistent structure. The SQL schema provides the complete field definitions.</p>
+<p>This original course diagram shows a serial order key. The adapted SQL uses the imported integer order ID as the primary key and checks dimension uniqueness. Source orders end on July 28, 2017, so the last quarter is partial.</p>
 <div class="project-figure-links"><a href="https://github.com/JesseCoggins/ecomart-relational-nosql-database-design/blob/main/sql/02_schema.sql" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/ecomart-schema.png" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>

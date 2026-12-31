@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Loan Default Risk Capstone — Jesse Coggins</title>
-<meta content="A class-weighted Random Forest workflow that evaluates how borrower financial attributes distinguish default risk in historical loan data." name="description"/>
+<meta content="A class-weighted Random Forest ranks records by the Status label in a historical loan file. The test results illustrate how many records a review team might need to examine." name="description"/>
 <meta content="Jesse Coggins" name="author"/>
 <meta content="#15171c" name="theme-color"/>
 <link href="https://jessecoggins.github.io/project-loan-default-risk.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="Loan Default Risk Capstone — Jesse Coggins" property="og:title"/>
-<meta content="A class-weighted Random Forest workflow that evaluates how borrower financial attributes distinguish default risk in historical loan data." property="og:description"/>
+<meta content="A class-weighted Random Forest ranks records by the Status label in a historical loan file. The test results illustrate how many records a review team might need to examine." property="og:description"/>
 <meta content="https://jessecoggins.github.io/project-loan-default-risk.html" property="og:url"/>
 <link href="assets/favicon-v2.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/favicon-v2.svg" rel="shortcut icon"/>
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -49,7 +49,7 @@
 <span class="coursework">M.S. coursework</span>
 </div>
 <h1>Loan Default Risk Capstone</h1>
-<p class="detail-lede">A class-weighted Random Forest workflow that evaluates how borrower financial attributes distinguish default risk in historical loan data.</p>
+<p class="detail-lede">A class-weighted Random Forest ranks records by the Status label in a historical loan file. The test results illustrate how many records a review team might need to examine.</p>
 <div aria-label="Project tags" class="detail-tags">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Classification" class="detail-tag" href="index.html?tag=Classification#projects">Classification</a>
@@ -62,7 +62,7 @@
 <div class="detail-overview">
 <section aria-labelledby="impact-heading" class="impact-panel">
 <p class="detail-label" id="impact-heading">Business impact</p>
-<p>Shows the review workload and missed defaults an underwriting team would need to weigh before trying a risk-score pilot.</p>
+<p>Compare the number of records flagged for review with the number of positive labels that the same rule misses.</p>
 </section>
 <div aria-label="Key project results" class="detail-metrics">
 <div class="detail-metric"><strong>0.737</strong><span>Held-out ROC-AUC</span></div>
@@ -74,48 +74,48 @@
 <article class="detail-story">
 <section class="detail-section">
 <p class="detail-label">Business question</p>
-<h2>How well do borrower and loan attributes distinguish default status in historical data?</h2>
+<h2>How many records would need review, and how often would the model miss a positive label?</h2>
 </section>
 <section class="detail-section">
 <p class="detail-label">Approach</p>
 <h2>How the work was done</h2>
-<ul><li>Of 148,670 source records, 121,447 had complete values. The split assigned 85,012 to training, 18,217 to validation and 18,218 to testing.</li>
-<li>Selected 13 predictors plus the Status target, one-hot encoded eight categorical variables, and used a stratified 70/15/15 train-validation-test split.</li>
-<li>Trained a class-weighted Random Forest, searched 48 parameter combinations with five-fold cross-validation on ROC-AUC, and evaluated the selected 500-tree model on the untouched test set.</li></ul>
+<ul><li>From 148,670 records, the analysis selected 13 predictors and the Status target. After dropping rows with nulls in those 14 fields, 121,447 remained. This includes coded values such as “Sex Not Available.”</li>
+<li>One-hot encoding covered eight categorical fields. The stratified split assigned 85,012 records to training, 18,217 to validation and 18,218 to testing.</li>
+<li>The class-weighted forest search evaluated 48 grid entries with five-fold cross-validation. At 35 encoded inputs, both feature rules draw five at a split, leaving 24 distinct configurations. The selected forest used 500 trees.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
 <ul><li>Test performance: 84.7% accuracy, 57.0% precision, 26.5% recall, 0.362 F1, and 0.737 ROC-AUC.</li>
-<li>Always predicting no default gives 83.7% test accuracy (15,245 of 18,218), compared with the model's 84.7%. The constant rule catches no defaults.</li>
-<li>I tuned the Random Forest but kept its default classification threshold. The model flagged 1,380 loans. Of those, 787 defaulted and 593 were labeled non-default. Another 2,186 defaults went unflagged.</li>
-<li>The project frames the score as underwriting decision support rather than an automatic approval rule.</li></ul>
+<li>Predicting the negative class for every record gives 83.7% accuracy (15,245 of 18,218). It misses all 2,973 positive labels.</li>
+<li>The tuned forest used its default decision rule. It flagged 1,380 records, including 787 with the default label and 593 without it. Another 2,186 positive labels went unflagged.</li>
+<li>The exercise estimates review volume at one threshold. The scores have not been calibrated as individual probabilities of loss.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">What the risk score means for an underwriter</h2>
 <figure class="project-figure">
-<a aria-label="Open full-size image: Caught defaults and review workload" class="project-image-link" href="assets/project-visuals/loan-test-results.png?v=c6e59588e4f5" rel="noreferrer" target="_blank">
-<img alt="Stakeholder slide showing 14,652 correctly cleared loans, 593 false alarms, 2,186 missed defaults and 787 caught defaults." decoding="async" height="810" loading="lazy" src="assets/project-visuals/loan-test-results.png?v=c6e59588e4f5" width="1440"/>
+<a aria-label="Open full-size image: Recorded labels and review workload" class="project-image-link" href="assets/project-visuals/loan-test-results.png?v=31007d5a599b" rel="noreferrer" target="_blank">
+<img alt="Stakeholder slide showing 14,652 true negatives, 593 false positives, 2,186 false negatives and 787 true positives." decoding="async" height="810" loading="lazy" src="assets/project-visuals/loan-test-results.png?v=31007d5a599b" width="1440"/>
 </a>
 <figcaption>
-<h3>Caught defaults and review workload</h3>
-<p>Slide 9 of the published stakeholder presentation translates test performance into cases. Reviewing all 1,380 flagged loans would identify 787 defaults at this threshold.</p>
-<div class="project-figure-links"><a href="https://github.com/JesseCoggins/loan-default-risk-capstone/blob/main/docs/loan-default-presentation.pdf#page=9" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/loan-test-results.png?v=c6e59588e4f5" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
+<h3>Recorded labels and review workload</h3>
+<p>The notebook uses Status = 1 as its default label. Slide 9 of the revised presentation shows the workload. Of 1,380 flagged test records, 787 have that label.</p>
+<div class="project-figure-links"><a href="https://github.com/JesseCoggins/loan-default-risk-capstone/blob/main/docs/loan-default-presentation.pdf#page=9" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/loan-test-results.png?v=31007d5a599b" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>
 </section>
-<aside class="detail-note"><p class="detail-label">Scope and context</p><p>The 0.737 ROC-AUC summarizes ranking across thresholds. At the model’s default threshold, it flagged 26.5% of loans that defaulted. Complete-case filtering may change which borrowers are represented. External validation and subgroup checks were not performed, and avoided lending losses were not measured.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>The workbook does not document the event behind Status or a follow-up period. ROC-AUC measures ranking. At the default decision rule the forest identified 26.5% of the positive labels. External validation and subgroup checks would be needed before operational use.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>The model can support a consistent first-pass risk review, but the measured recall and the stakes of lending make human review and policy controls essential.</p>
+<p>The model misses almost three of every four positive labels. A new threshold would need a documented outcome, a review budget and a separate evaluation.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">
 <h2>Project details</h2>
 <dl class="detail-facts"><div class="detail-fact"><dt>Source data</dt><dd>148,670 records · 34 columns</dd></div>
-<div class="detail-fact"><dt>Modeling data</dt><dd>121,447 complete records</dd></div>
+<div class="detail-fact"><dt>Modeling data</dt><dd>121,447 rows after null filtering</dd></div>
 <div class="detail-fact"><dt>Method</dt><dd>Class-weighted Random Forest · 5-fold CV</dd></div></dl>
 <div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/loan-default-risk-capstone/blob/main/docs/loan-default-presentation.pdf" rel="noreferrer" target="_blank">View the presentation <span aria-hidden="true">↗</span></a><a href="https://github.com/JesseCoggins/loan-default-risk-capstone/blob/main/docs/loan-default-report.pdf" rel="noreferrer" target="_blank">Read the report <span aria-hidden="true">↗</span></a><a href="https://github.com/JesseCoggins/loan-default-risk-capstone/blob/main/assets/loan-model-evaluation.png" rel="noreferrer" target="_blank">Inspect the ROC curve and confusion matrix <span aria-hidden="true">↗</span></a><a href="https://github.com/jessecoggins/loan-default-risk-capstone" rel="noreferrer" target="_blank">View GitHub repository <span aria-hidden="true">↗</span></a></div>
 </aside>

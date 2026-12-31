@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -59,6 +59,7 @@
 <a aria-label="Filter homepage projects by Market basket" class="detail-tag" href="index.html?tag=Market%20basket#projects">Market basket</a>
 <a aria-label="Filter homepage projects by Apriori" class="detail-tag" href="index.html?tag=Apriori#projects">Apriori</a>
 <a aria-label="Filter homepage projects by Retail" class="detail-tag" href="index.html?tag=Retail#projects">Retail</a>
+<a aria-label="Filter homepage projects by Housing" class="detail-tag" href="index.html?tag=Housing#projects">Housing</a>
 <a aria-label="Filter homepage projects by M.S. coursework" class="detail-tag" href="index.html?tag=M.S.%20coursework#projects">M.S. coursework</a>
 </div>
 </div>
@@ -85,14 +86,14 @@
 <h2>How the work was done</h2>
 <ul><li>Applied employee-turnover cleaning rules, retaining 4,464 of 10,199 records (43.8%). Missing-value, outlier and salary-consistency exclusions affect which employees remain.</li>
 <li>Applied regression, logistic regression, PCA and statistical tests. The insurance tests use 1,328 records after excluding ten low health-score records with the stated IQR rule.</li>
-<li>Started with 8,234 retail line items, grouped orders into 441 baskets and mined Apriori associations. The business-finance workflow also exports 40 state summaries and defines its additional ratio as long-term debt divided by revenue.</li></ul>
+<li>Started with 8,234 retail line items, grouped orders into 441 baskets and mined Apriori associations. The business-finance workflow also exports summaries for 39 states and D.C. and defines its additional ratio as long-term debt divided by revenue.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
 <ul><li>ANOVA found regional BMI differences (F = 39.4069, p &lt; 0.001). The Mann–Whitney U test comparing charges by smoking status returned p ≈ 4.59 × 10⁻¹²⁹.</li>
-<li>The top Apriori rules linked themed children’s gift items, with 100% confidence and lift 88.2. Their 1.13% support represents only five of 441 baskets, so they suggest a small merchandising trial.</li>
-<li>The employee-turnover workflow retained 4,464 rows under its stated cleaning rules. The increase in salary/hourly correlation partly follows from the consistency filter; representativeness was not established.</li></ul>
+<li>There were 182 rules tied at lift 88.2. They trace to seven distinct sets of five baskets each. The highlighted combination appears in just five of 441 baskets. Its 100% confidence applies to those five observations.</li>
+<li>The employee-turnover workflow retained 4,464 rows under its stated cleaning rules. The pay consistency filter itself strengthens the correlation between salary and hourly pay. The retained sample may differ from the full workforce.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
@@ -121,13 +122,13 @@
 <section class="detail-section">
 <p class="detail-label">Housing analysis</p>
 <h2>Three models on 7,000 properties</h2>
-<p>The final price model uses square footage and school rating and explained 35.4% of training-set price variance. The size-only comparison explained 29.5%. The PCA regression explained 62.9% on its training set. A separate logistic model correctly classified 67.21% of held-out properties as luxury or non-luxury. PCA preprocessing was fitted before the split, so its test error remains exploratory.</p>
+<p>The final price model uses square footage and school rating and explained 35.4% of training-set price variance. The size-only comparison explained 29.5%. The PCA regression explained 62.9% on its training set. A separate logistic model correctly classified 67.21% of held-out properties as luxury or non-luxury. The original PCA preprocessing used all 7,000 homes. Fitting it only on training data changed three-component test RMSE from $91,874 to $92,194 for the same 1,400 test homes.</p>
 </section>
-<aside class="detail-note"><p class="detail-label">Scope and context</p><p>Association-rule confidence is conditional on the observed baskets. The 1.13% support is useful context when judging how broadly a top rule may apply.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>Association-rule confidence is conditional on the observed baskets. The 1.13% support is useful context when judging how broadly a top rule may apply.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>The market-basket rules create specific bundling and cross-sell hypotheses for merchandising teams to explore. Their 1.13% support describes a relatively narrow slice of the baskets, so the rules are best used to target experiments rather than assumed to generalize.</p>
+<p>Choose a small merchandising trial before scaling a bundle. Multiple rules can describe the same baskets, so counting rules can exaggerate the amount of independent evidence.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">

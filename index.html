@@ -69,9 +69,10 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
-<script defer="" src="portfolio.js?v=expandable-20261107"></script>
-<link href="project-table.css?v=expandable-20261107" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/></head>
+<script defer="" src="portfolio.js?v=e233a7a901cc"></script>
+<link href="project-table.css?v=b0d22fa6f115" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/><noscript><style>.project-tools, #project-status, .project-table { display: none !important; }</style></noscript>
+</head>
 <body>
 <a class="skip-link" href="#projects">Skip to projects</a>
 <header class="site-header" id="top">
@@ -101,7 +102,7 @@
 <p aria-hidden="true" class="about-label">/* about */</p>
 <div class="intro-copy">
 <p>I’m a data professional with an M.S. in Data Analytics. I work with data at every stage, from raw sources to databases, queries, and visualizations.</p>
-<p>I make sure every result is validated for accuracy so people can rely on it. What I enjoy most is turning data into real solutions that help people, teams, and businesses perform their best.</p>
+<p>These ten projects grew out of my WGU coursework. In the telecom data, 37.3% of month-to-month customers churned, compared with 12.7% on two-year contracts. <a href="project-customer-churn-dashboard.html">Explore the churn dashboard</a> to see how the rates change by state.</p>
 </div>
 </div>
 </section>
@@ -111,14 +112,14 @@
 <h2 id="projects-heading"><span class="sr-only">Projects</span><span aria-hidden="true"><span class="kw">SELECT</span> * <span class="kw">FROM</span> projects;</span></h2>
 <p aria-live="polite" class="collection-count" id="result-count"></p>
 </div>
-<div aria-label="Search and filter projects" class="project-tools">
+<div aria-label="Search and filter projects" class="project-tools" hidden>
 <div class="search-sort-row">
 <label class="search-box">
 <span aria-hidden="true" class="clause">WHERE</span>
 <svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
 <span class="sr-only">Search projects</span>
-<input autocomplete="off" id="project-search" placeholder="Search projects, methods, and tools" type="search"/>
-<kbd aria-hidden="true">/</kbd>
+<input autocomplete="off" id="project-search" aria-keyshortcuts="Control+/" placeholder="Find projects" type="search"/>
+<kbd aria-hidden="true">Ctrl + /</kbd>
 </label>
 <label class="sort-box">
 <span>Sort</span>
@@ -145,6 +146,7 @@
 <input autocomplete="off" id="tag-search" placeholder="Find a tag" type="search"/>
 </label>
 </div>
+<p class="tag-count-note">Counts reflect the current search and category, before other tags are applied.</p>
 <div aria-label="Filter by tags" class="filter-list tag-filter-list" id="tag-filters"></div>
 <button class="show-more-tags" hidden="" id="show-more-tags" type="button">Show all tags</button>
 </div><div class="match-controls" hidden="" id="match-controls">
@@ -158,7 +160,7 @@
 </div>
 
 </div>
-<p id="project-status" role="status">Loading projects…</p><table class="project-table" role="table"><caption class="sr-only">Project portfolio: project ID, project, key findings, business impact and links.</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span aria-hidden="true">id</span><span class="sr-only">Project ID</span></th><th role="columnheader" scope="col"><span aria-hidden="true">project</span><span class="sr-only">Project</span></th><th role="columnheader" scope="col"><span aria-hidden="true">key_finding</span><span class="sr-only">Key findings</span></th><th role="columnheader" scope="col"><span aria-hidden="true">business_impact</span><span class="sr-only">Business impact</span></th><th role="columnheader" scope="col"><span aria-hidden="true">links</span><span class="sr-only">Links</span></th></tr></thead><tbody id="project-grid" role="rowgroup"></tbody></table><noscript>Enable JavaScript to browse the project table, or open the projects through my GitHub profile.</noscript>
+<p id="project-status" role="status">If the table is unavailable, <a href="https://github.com/JesseCoggins">browse the projects on GitHub</a>.</p><table class="project-table" role="table" hidden><caption class="sr-only">Project portfolio: project ID, project, key findings, decision and links.</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span aria-hidden="true">id</span><span class="sr-only">Project ID</span></th><th role="columnheader" scope="col"><span aria-hidden="true">project</span><span class="sr-only">Project</span></th><th role="columnheader" scope="col"><span aria-hidden="true">key_finding</span><span class="sr-only">Key findings</span></th><th role="columnheader" scope="col"><span aria-hidden="true">decision</span><span class="sr-only">Decision this informs</span></th><th role="columnheader" scope="col"><span aria-hidden="true">links</span><span class="sr-only">Links</span></th></tr></thead><tbody id="project-grid" role="rowgroup"></tbody></table><noscript><p>Enable JavaScript to search this table or <a href="https://github.com/JesseCoggins">browse the projects on GitHub</a>.</p></noscript>
 <div class="no-results" hidden="" id="no-results">
 <p>No projects match those filters.</p>
 <button class="clear-filters" id="empty-clear" type="button">Clear filters</button>
@@ -168,7 +170,7 @@
 <footer class="site-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · <span id="current-year"></span></span>
+<span>Jesse Coggins · <span id="current-year">2026</span></span>
 <a href="#top">Back to top ↑</a>
 </div>
 </footer>

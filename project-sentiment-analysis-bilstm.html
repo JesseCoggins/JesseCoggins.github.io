@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -113,11 +113,11 @@
 </figcaption>
 </figure>
 </section>
-<aside class="detail-note"><p class="detail-label">Scope and context</p><p>The 98-review test set is small, so its accuracy needs confirmation on a larger independent set. The vocabulary was fitted on training text only, and identical cleaned texts stay in the same split. A customer-support trial would need evaluation on support messages. This study did not measure customer outcomes.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>The test includes 98 reviews. The original cleaner gave “good” and “not good” the same tokens and score. A separate fit preserved negation but still called both phrases positive. It got 73 of 98 reviews right.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>The model offers a repeatable way to summarize sentiment from text, with a clear precision-recall tradeoff to consider before using the labels for customer-experience monitoring.</p>
+<p>The saved-model helper now defers common negations, blanks and text with no known words for review. It would defer 29 of the 98 examples. The headline score includes all 98. A support trial needs a fresh evaluation on support messages.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">

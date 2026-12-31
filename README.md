@@ -1,43 +1,43 @@
-# Jesse Coggins GitHub Pages Site
+# Jesse Coggins · Data analytics portfolio
 
-Static portfolio site for [JesseCoggins.github.io](https://JesseCoggins.github.io), built to complement the public GitHub portfolio, LinkedIn profile, and Tableau dashboard. The design is a dark code-editor theme: pages open with a short SQL query and show their content as the query result.
+[Open the portfolio](https://jessecoggins.github.io/) · [Browse the case studies](https://jessecoggins.github.io/#projects) · [View the GitHub profile](https://github.com/JesseCoggins)
 
-## Contents
+This GitHub Pages site presents ten projects from my WGU coursework. It uses a SQL editor theme. The project table lets visitors search by tool, compare findings and follow each case back to its repository.
 
-- `index.html`: homepage with the about section and the searchable project table
-- `project-*.html`: one summary page per project (10 pages)
-- `resume.html`: resume page (experience, education, certifications)
-- `404.html`: page shown for broken or mistyped links. It uses root-relative paths (`/styles.css`) so it also works on nested URLs.
-- `projects.html`: redirect from the old project library URL to the homepage projects section
-- `projects.json`: project records that build the homepage table
-- `portfolio.js`: loads `projects.json` and handles search, sort and filters
-- `styles.css`, `project-table.css`, `project-detail.css`: base layout styles
-- `editor-theme.css`: the editor theme colors, fonts and phone layouts. Load it last on every page.
-- `assets/project-visuals/`: charts and figures used on the project pages
-- `assets/social-preview-wide-v2.png`: link preview image for LinkedIn and other sites (2370 x 892)
-- `assets/favicon-v2.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png`: browser tab and home-screen icons
-- `assets/resume/`: resume PDF (no phone number). Not linked right now; see below.
-- `sitemap.xml`, `robots.txt`: search engine files
+## Preview the site
 
-## Adding projects
+From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`. The table fetches `projects.json` over HTTP. Opening the page as a local file can block that request. No build step is required.
 
-Edit `projects.json` to add a project. The homepage reads this file directly; no build command or HTML edits are required. GitHub Pages publishes changes after you commit them.
+- Use **Ctrl + /** outside a text field to focus search. Each search term can match a different field.
+- Choose a project area or select tags under **More filters**. With two or more tags, **All** requires every tag and **Any** accepts any of them. The tag counts reflect the search and area before tag filtering.
+- Search and filters update the address. A [PostgreSQL example](https://jessecoggins.github.io/?tag=PostgreSQL#projects) opens the filtered table. On phones, the project area is a dropdown and the rows stack vertically.
+- The older `projects.html` address forwards supported filters to the homepage. A separate legacy project address points to the GitHub profile. Keep that redirect independent of the catalog.
 
-1. Copy one project record and give it a new permanent ID, such as `PRJ-011`. Never reuse or renumber an existing ID.
-2. Set the title, category, tools, tags, finding, finding note, business impact, summary URL and resource links. Use a short qualification where it changes how the result should be interpreted.
-3. Add the linked case-study page and any figures before publishing. The easiest start is a copy of an existing `project-*.html` page, which already has the top bar, theme and footer. Put figures in `assets/project-visuals/` and add the new page to `sitemap.xml`. Relative links should be relative to the website root; external links use HTTPS.
-4. Put the record where you want it in the default featured order. Sorting changes the display order, never the ID.
+## Where to make changes
 
-Counts, categories, tags and search update automatically. There is no ten-project limit. Tools are the short visible list; tags can contain additional searchable methods. `links` is a list of objects with `label` and `href`. All required text fields must be nonempty; IDs and summary URLs must be unique.
+| File | Purpose |
+|---|---|
+| [index.html](index.html) | Introduction, navigation, accessible table headings and a fallback GitHub link |
+| [projects.json](projects.json) and [portfolio.js](portfolio.js) | Ordered records, validation, search, filters and sorting |
+| `project-*.html` | A page for each case, including context, results, figures and source links |
+| [styles.css](styles.css), [project-table.css](project-table.css) and [project-detail.css](project-detail.css) | Layout and responsive styles |
+| [editor-theme.css](editor-theme.css) | Colors, typography and mobile layout. Load this stylesheet last. |
+| [Project visuals](assets/project-visuals/) and [images](assets/images/) | Workbook views, charts, photos and slide excerpts |
+| [resume.html](resume.html) | Experience, education and certifications, maintained separately from the PDF |
+| [404.html](404.html) | Missing-page handling with root-relative links for nested paths |
+| [sitemap.xml](sitemap.xml) and [robots.txt](robots.txt) | Search discovery |
 
-To preview locally, run `python -m http.server` in the site directory and open the local URL. Opening the HTML as a file cannot load the project data. The desktop table stacks into labeled entries on phones.
+## Add or update a project
 
-## Resume
+1. Copy a catalog record and assign a unique permanent ID such as `PRJ-011`. The array order controls the default sort. Reserve `All projects` for the area picker.
+2. Fill in the title, category, tools, tags, finding, finding note and business impact. Tools are the short visible list. Additional tags and optional aliases improve search. Keep commas and vertical bars out of individual tags and tools because the filters use them as separators.
+3. Give the summary a unique local path such as `project-example.html`. Use lowercase letters, numbers and hyphens. Each link needs a label and an HTTP or HTTPS destination, including relative paths. A link labeled `Summary` must lead to that case.
+4. Match the page title, category, tool and tag links, position, previous and next pages and repository link. Add the canonical URL to the sitemap. Keep the homepage introduction and profile consistent with the case.
+5. Check figures against the cited workbook, notebook or slide. Label the original result and any later evaluation separately. Include descriptive alt text and the image’s actual dimensions. Update the version query on changed assets, including their full-size links.
+6. Test a filtered address, browser Back and Forward, a phone layout, keyboard navigation and an unavailable catalog. With scripts disabled, the fallback should still lead to GitHub.
 
-`resume.html` is edited by hand. Each entry is a `resume-item` inside the Experience, Education or Certifications list.
+## Résumé and link previews
 
-The PDF download button is hidden in an HTML comment near the top of `resume.html`. To show it again, delete the comment markers around the `resume-download` link. The button points to `assets/resume/Jesse_Coggins_Resume.pdf`, so replace that file whenever the resume changes.
+The PDF in `assets/resume/` remains public at its direct address while the download link is hidden. Check the PDF and HTML independently before enabling the link or publishing a new version.
 
-## Link preview
-
-LinkedIn caches link previews. After changing `assets/social-preview-wide-v2.png`, save the new image under a new file name, update the `og:image` and `twitter:image` tags in `index.html` (and `resume.html`), then run the page through LinkedIn Post Inspector. A Featured link on a LinkedIn profile keeps its old image until it is removed and added again.
+For a new social preview, use a new image filename and update the Open Graph and Twitter image metadata wherever it appears. Check the rendered preview after deployment.

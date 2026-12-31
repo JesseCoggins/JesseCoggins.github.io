@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -57,7 +57,7 @@
 <a aria-label="Filter homepage projects by FastAPI" class="detail-tag" href="index.html?tag=FastAPI#projects">FastAPI</a>
 <a aria-label="Filter homepage projects by Docker" class="detail-tag" href="index.html?tag=Docker#projects">Docker</a>
 <a aria-label="Filter homepage projects by MLflow" class="detail-tag" href="index.html?tag=MLflow#projects">MLflow</a>
-<a aria-label="Filter homepage projects by CI/CD" class="detail-tag" href="index.html?tag=CI%2FCD#projects">CI/CD</a>
+<a aria-label="Filter homepage projects by CI" class="detail-tag" href="index.html?tag=CI#projects">CI</a>
 <a aria-label="Filter homepage projects by M.S. coursework" class="detail-tag" href="index.html?tag=M.S.%20coursework#projects">M.S. coursework</a>
 </div>
 </div>
@@ -65,11 +65,11 @@
 <div class="detail-overview">
 <section aria-labelledby="impact-heading" class="impact-panel">
 <p class="detail-label" id="impact-heading">Business impact</p>
-<p>An airline planner can compare average Atlanta departure delays by destination and scheduled times. The evaluation excluded departures delayed by an hour or more.</p>
+<p>Compare the API’s estimates with a simple forecast before relying on them for schedule planning. This test excludes departures delayed by at least an hour.</p>
 </section>
 <div aria-label="Key project results" class="detail-metrics">
-<div class="detail-metric"><strong>8.92 min</strong><span>Held-out test RMSE</span></div>
-<div class="detail-metric"><strong>79.65</strong><span>Held-out test MSE</span></div>
+<div class="detail-metric"><strong>8.92 min</strong><span>Group-average RMSE</span></div>
+<div class="detail-metric"><strong>7.35 min</strong><span>Zero-delay RMSE</span></div>
 <div class="detail-metric"><strong>3.8</strong><span>Selected Ridge alpha</span></div>
 </div>
 </div>
@@ -82,15 +82,15 @@
 <section class="detail-section">
 <p class="detail-label">Approach</p>
 <h2>How the work was done</h2>
-<ul><li>Prepared 22,580 cleaned Atlanta flight records. The CSVs are committed directly; DVC pointers record checksums, with no remote configured.</li>
-<li>Compared Ridge regression settings across 20 alpha values; features include destination airport and scheduled departure and arrival times.</li>
-<li>Tracked experiments in MLflow and served predictions through FastAPI in Docker, with automated GitHub Actions and unit tests.</li></ul>
+<ul><li>Prepared 22,580 Atlanta flight records. The repository includes the CSVs and DVC checksums. The course starter supplied the schedule grouping, time split and Ridge model.</li>
+<li>Compared 20 Ridge penalties using destination airport and scheduled departure and arrival times.</li>
+<li>Tracked experiments in MLflow and packaged the FastAPI service for Docker. The build checks that airport codes and numeric IDs map to the same destinations.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
-<ul><li>The selected Ridge alpha was 3.8; held-out test RMSE was 8.92 minutes and MSE was 79.65.</li>
-<li>The pipeline logs a mean predicted delay of 4.48 minutes. A fixed split seed and an explicit refit of the selected Ridge model support reproducibility.</li>
+<ul><li>The model scored 8.92 minutes RMSE on 1,415 held-out route and schedule averages from 6,218 departures. A forecast of zero delay scored 7.35 minutes on those same averages. Lower is better.</li>
+<li>The average estimate was 4.48 minutes. After a fresh fit, all 1,088 valid test requests returned predictions. That checks the API separately from the model’s accuracy.</li>
 <li>The API returns a route-and-schedule average, evaluated on later dates after grouping by destination and scheduled times. Individual flights and major disruptions can depart much later.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
@@ -102,16 +102,16 @@
 </a>
 <figcaption>
 <h3>Predicted and observed average delays</h3>
-<p>The held-out evaluation plot shows predictions concentrated near typical delays while observed averages have larger spikes. The horizontal axis lists evaluated samples. The held-out RMSE is 8.92 minutes.</p>
+<p>Each point represents a route and scheduled-time group. Groups receive equal weight, so 8.92 minutes describes the error on averages. For the 6,218 individual departures in these groups, RMSE was 12.25 minutes.</p>
 <div class="project-figure-links"><a href="https://github.com/JesseCoggins/flight-delay-mlops/blob/main/notebooks/flight_delay_mlflow_tracking.ipynb" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/flight-performance.png" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>
 </section>
-<aside class="detail-note"><p class="detail-label">Scope and context</p><p>The sweep tested 20 Ridge penalties from 0.0 through 3.8. The best tested alpha, 3.8, is the upper boundary; a better value may lie beyond the tested range. The error measures describe grouped average delays after excluding departures delayed by an hour or more.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>The sweep tested 20 Ridge penalties from 0.0 through 3.8. The best tested value, 3.8, lies at the top of that range. A better value may lie beyond it. The error measures describe grouped average delays after excluding departures delayed by an hour or more.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>This project demonstrates how a prediction can move through data preparation, experiment tracking, packaging, and an API interface. The reported test error helps set expectations for how precise a schedule estimate may be.</p>
+<p>The pipeline shows how to prepare data, track experiments and serve predictions through an API. The zero-delay forecast did better on this test. A planning tool would need a stronger model and a separate check on long delays.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">

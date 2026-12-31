@@ -24,6 +24,16 @@
   background: var(--paper);
 }
 a:hover { color: var(--ink); }
+.skip-link:hover, .skip-link:focus { color: var(--paper); }
+.project-image-link:focus-visible { outline: 3px solid #7246ad; outline-offset: -4px; }
+.intro-copy a, #project-status a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+.intro-copy a:hover, #project-status a:hover { color: var(--ink); }
+#projects { scroll-margin-top: 12px; }
+.search-box kbd { width: auto; padding-inline: 6px; white-space: nowrap; }
+@media (max-width: 850px), (pointer: coarse) {
+  .search-box kbd { display: none; }
+}
+.tag-count-note { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 .search-box input::placeholder, .tag-search input::placeholder { color: var(--muted); }
 
 /* Top bar (homepage and project pages) */
@@ -71,6 +81,9 @@ a:hover { color: var(--ink); }
   white-space: pre;
 }
 .query-line { display: flex; gap: 20px; }
+.query-line > :last-child { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.active-filter-chip { max-width: 100%; }
+.active-filter-chip .filter-value { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .line-no { flex: none; width: 22px; color: var(--line-no); text-align: right; }
 .kw { color: var(--keyword); font-weight: 600; }
 .str { color: var(--string); }
@@ -360,7 +373,6 @@ a:hover { color: var(--ink); }
   .topbar .link-arrow { font-size: 12px; }
   .query-code { padding: 16px; }
   .query-line { gap: 14px; }
-  .query-line > :last-child { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .query-result { padding: 14px 16px 20px; }
   .resume-item { padding: 16px; }
   .resume-section h2 { font-size: 21px; }

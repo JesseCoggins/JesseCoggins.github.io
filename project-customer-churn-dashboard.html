@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -62,7 +62,7 @@
 <div class="detail-overview">
 <section aria-labelledby="impact-heading" class="impact-panel">
 <p class="detail-label" id="impact-heading">Business impact</p>
-<p>Gives leadership a consistent view of churn by segment to guide retention review and focus follow-up.</p>
+<p>In this telecom course scenario, a retention team can use the dashboard to identify customer groups for an outreach experiment.</p>
 </section>
 <div aria-label="Key project results" class="detail-metrics">
 <div class="detail-metric"><strong>26.50%</strong><span>Overall churn</span></div>
@@ -80,27 +80,27 @@
 <p class="detail-label">Approach</p>
 <h2>How the work was done</h2>
 <ul><li>Built four views around churn by income, contract type, state, and payment method.</li>
-<li>Added interactive Contract and State filters plus two headline KPIs for quick review.</li>
-<li>Used numeric labels and contrasting colors and an executive-facing visual sequence.</li></ul>
+<li>Added contract and state filters. Both the churn rate and the average monthly charge update with the selection.</li>
+<li>The downloadable workbook fits all 52 geographies on the map. The earlier online version focuses on the mainland.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
 <ul><li>The dashboard reports 26.50% overall churn and $172.62 average monthly charge.</li>
 <li>Month-to-month churn was 37.28%, compared with 14.61% for one-year contracts and 12.65% for two-year contracts. Each rate uses the customers on that contract as its denominator.</li>
-<li>State and payment views show shares of churned customers. The income chart shows customer distribution, not evidence that lower-income customers face higher churn probability.</li></ul>
+<li>State and payment views show shares of churned customers. The income chart shows the customer distribution. It cannot establish which income group is most likely to churn.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">From the dashboard to a retention decision</h2>
 <figure class="project-figure">
-<a aria-label="Open full-size image: The executive view" class="project-image-link" href="assets/project-visuals/churn-dashboard.png?v=7d95e6cde59" rel="noreferrer" target="_blank">
-<img alt="Tableau dashboard showing income distribution, within-contract churn rates, and churned-customer shares by state and payment method." decoding="async" height="1070" loading="lazy" src="assets/project-visuals/churn-dashboard.png?v=7d95e6cde59" width="1212"/>
+<a aria-label="Open full-size image: The executive view" class="project-image-link" href="assets/project-visuals/churn-dashboard.png?v=c3b4ef4af254" rel="noreferrer" target="_blank">
+<img alt="Tableau dashboard showing income distribution, within-contract churn rates, and churned-customer shares by state and payment method." decoding="async" height="1193" loading="lazy" src="assets/project-visuals/churn-dashboard.png?v=c3b4ef4af254" width="1668"/>
 </a>
 <figcaption>
 <h3>The executive view</h3>
-<p>The dashboard distinguishes within-contract churn rates from shares of churned customers by state and payment method. The income view shows the customer distribution. Filters support comparison by state and contract.</p>
-<div class="project-figure-links"><a href="https://public.tableau.com/app/profile/jesse.coggins6637/viz/ChurnRateDashboard_17756852469330/CustomerChurnDashboardKeyTrendsbyIncomeRegionContractPayment" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/churn-dashboard.png?v=7d95e6cde59" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
+<p>The chart at top right shows the share of customers who left within each contract type. The map shows where those departing customers lived. The downloadable table lists the values for every state and contract selection.</p>
+<div class="project-figure-links"><a href="https://github.com/JesseCoggins/customer-churn-dashboard/blob/main/tableau/customer_churn_dashboard.twbx" rel="noreferrer" target="_blank">View the revised workbook <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/churn-dashboard.png?v=c3b4ef4af254" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>
 <figure class="project-figure">
@@ -114,11 +114,11 @@
 </figcaption>
 </figure>
 </section>
-<aside class="detail-note"><p class="detail-label">Reading the measures</p><p>Electronic checks account for 36.34% of churned customers, while 28.34% of electronic-check users churned. Texas contributes 6.53% of churners, while its within-state rate is 28.69%. A group's share of churners and its within-group churn rate answer different questions.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Reading the measures</p><p>Electronic checks account for 36.34% of churned customers, while 28.34% of electronic-check users churned. Texas contributes 6.53% of churners, while its within-state rate is 28.69%. A group's share of churners and its within-group churn rate answer different questions.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>A shared dashboard gives retention teams a clearer starting point for comparing cohorts before deciding where to investigate or test an offer.</p>
+<p>Selecting Texas and month-to-month contracts gives 141 churners among 333 customers, or 42.34%. The map gives Texas a 6.9% share of the 2,034 month-to-month churners. The two percentages use different denominators.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">
@@ -126,7 +126,7 @@
 <dl class="detail-facts"><div class="detail-fact"><dt>Audience</dt><dd>Business leadership and retention teams</dd></div>
 <div class="detail-fact"><dt>Data</dt><dd>Customer churn records with contract, state, income, and payment attributes</dd></div>
 <div class="detail-fact"><dt>Tool</dt><dd>Tableau Public</dd></div></dl>
-<div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/customer-churn-dashboard/blob/main/docs/technical-walkthrough.md" rel="noreferrer" target="_blank">Follow the technical walkthrough <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/app/profile/jesse.coggins6637/viz/ChurnRateDashboard_17756852469330/CustomerChurnDashboardKeyTrendsbyIncomeRegionContractPayment" rel="noreferrer" target="_blank">Open Tableau Public dashboard <span aria-hidden="true">↗</span></a>
+<div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/customer-churn-dashboard/blob/main/docs/technical-walkthrough.md" rel="noreferrer" target="_blank">Follow the technical walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/JesseCoggins/customer-churn-dashboard/blob/main/data/state-and-contract.csv" rel="noreferrer" target="_blank">See the state and contract table <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/app/profile/jesse.coggins6637/viz/ChurnRateDashboard_17756852469330/CustomerChurnDashboardKeyTrendsbyIncomeRegionContractPayment" rel="noreferrer" target="_blank">Open the earlier Tableau Public view <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/jessecoggins/customer-churn-dashboard" rel="noreferrer" target="_blank">View GitHub repository <span aria-hidden="true">↗</span></a></div>
 </aside>
 </div>

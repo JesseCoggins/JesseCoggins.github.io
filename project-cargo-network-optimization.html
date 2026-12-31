@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=editor-20261212" rel="stylesheet"/>
+<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -63,12 +63,12 @@
 <div class="detail-overview">
 <section aria-labelledby="impact-heading" class="impact-panel">
 <p class="detail-label" id="impact-heading">Business impact</p>
-<p>Compares feasible routing plans and identifies the least-cost flow under the model’s demand, capacity, and flow-balance constraints.</p>
+<p>Compare feasible shipping plans and see how four direct rates change the minimum monthly cost.</p>
 </section>
 <div aria-label="Key project results" class="detail-metrics">
-<div class="detail-metric"><strong>$200,863.75</strong><span>Modeled minimum cost</span></div>
-<div class="detail-metric"><strong>Optimal</strong><span>Solver status</span></div>
-<div class="detail-metric"><strong>95,650 tons</strong><span>CVG hub capacity used</span></div>
+<div class="detail-metric"><strong>200,863.75</strong><span>Embedded rates</span></div>
+<div class="detail-metric"><strong>199,476.25</strong><span>Four direct rates included</span></div>
+<div class="detail-metric"><strong>133,747 tons</strong><span>Monthly demand</span></div>
 </div>
 </div>
 <div class="detail-content">
@@ -82,39 +82,39 @@
 <h2>How the work was done</h2>
 <ul><li>Represented shipment quantities across hubs, focus cities, and downstream demand centers as decision variables.</li>
 <li>Minimized total shipping cost while enforcing hub capacity, focus-city processing capacity, demand satisfaction, flow balance, and non-negativity.</li>
-<li>Solved the model with PuLP and checked each saved flow against the network constraints.</li></ul>
+<li>Used PuLP to formulate the model and CBC to solve it. Checked the shipment plan against demand and capacity constraints.</li></ul>
 </section>
 <section class="detail-section">
 <p class="detail-label">Results</p>
 <h2>What the analysis shows</h2>
-<ul><li>The solver returned an optimal modeled cost of $200,863.75.</li>
-<li>CVG was fully utilized at 95,650 tons; AFW carried 38,097 of 44,350 available tons.</li>
-<li>Saved verification outputs show hub, focus-city, demand, and flow-balance constraints were satisfied.</li></ul>
+<ul><li>The saved model has a minimum cost of 200,863.75. Four direct rates from CVG to Cagliari, Catania, Milan and Rome were left out of the embedded prices.</li>
+<li>Direct shipment costs 1.50 per ton under the printed rates. Going through Leipzig costs 2.00. The four cities need 2,775 tons a month. Allowing the four routes reduces the modeled cost by 1,387.50 to 199,476.25.</li>
+<li>Both scenarios satisfy all 65 destinations. At either minimum, CVG can carry between 89,397 and 95,650 tons. The saved allocation is one of several possible solutions.</li></ul>
 </section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">Capacity use and shipment routing</h2>
 <figure class="project-figure">
-<a aria-label="Open full-size image: The solved shipping plan" class="project-image-link" href="assets/project-visuals/cargo-shipping-plan.png" rel="noreferrer" target="_blank">
-<img alt="Solved cargo plan showing CVG using 95,650 of 95,650 tons, AFW using 38,097 of 44,350 tons, and 87,502 direct versus 46,245 transfer tons." decoding="async" height="693" loading="lazy" src="assets/project-visuals/cargo-shipping-plan.png" width="1903"/>
+<a aria-label="Open full-size image: One optimal shipping plan" class="project-image-link" href="assets/project-visuals/cargo-shipping-plan.png?v=71cd6e31c78b" rel="noreferrer" target="_blank">
+<img alt="Solved cargo plan showing CVG using 95,650 of 95,650 tons, AFW using 38,097 of 44,350 tons, and 87,502 direct versus 46,245 transfer tons." decoding="async" height="683" loading="lazy" src="assets/project-visuals/cargo-shipping-plan.png?v=71cd6e31c78b" width="1885"/>
 </a>
-<figcaption><h3>The solved shipping plan</h3><p>The plan serves 133,747 tons across 65 demand centers. CVG is fully used and AFW has 6,253 tons available. The notebook separately verifies hub limits, transfer flow balance and every destination requirement.</p>
-<div class="project-figure-links"><a href="https://github.com/JesseCoggins/cargo-network-optimization/blob/main/notebooks/optimization.ipynb" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/cargo-shipping-plan.png" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
+<figcaption><h3>One optimal shipping plan</h3><p>The chart uses the 187 embedded rates. This run filled CVG and left 6,253 tons available at AFW. Other hub splits attain the same cost.</p>
+<div class="project-figure-links"><a href="https://github.com/JesseCoggins/cargo-network-optimization/blob/main/notebooks/optimization.ipynb" rel="noreferrer" target="_blank">View the source <span aria-hidden="true">↗</span></a><a href="assets/project-visuals/cargo-shipping-plan.png?v=71cd6e31c78b" rel="noreferrer" target="_blank">Open full size <span aria-hidden="true">↗</span></a></div>
 </figcaption>
 </figure>
 </section>
-<aside class="detail-note"><p class="detail-label">Scope and context</p><p>The $200,863.75 value is the model’s optimized objective for the provided network inputs; it is not a measured real-world savings figure.</p></aside>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>Table 2 gives 192 numeric rates. One transfer-to-transfer route falls outside the modeled route types, leaving 191. The separate guide mentions 189 variables. It does not identify the exact exclusions. The source leaves the currency unspecified, so the chart reports cost units.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
-<p>The model gives planners a costed feasible routing baseline for comparing network decisions. The total is the optimization result under the stated model inputs and constraints.</p>
+<p>The comparison shows why a solver can return a feasible optimum while an omitted price still changes the answer. Confirming eligible routes matters more here than expanding a hub.</p>
 </section>
 </article>
 <aside aria-label="Project details and links" class="detail-aside">
 <h2>Project details</h2>
 <dl class="detail-facts"><div class="detail-fact"><dt>Method</dt><dd>Linear programming</dd></div>
 <div class="detail-fact"><dt>Objective</dt><dd>Minimize modeled shipping cost</dd></div>
-<div class="detail-fact"><dt>Solver</dt><dd>PuLP · optimal solution</dd></div></dl>
+<div class="detail-fact"><dt>Solver</dt><dd>CBC via PuLP · optimal solution</dd></div></dl>
 <div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/cargo-network-optimization/blob/main/docs/abc-logistics-routing.md" rel="noreferrer" target="_blank">Read the ABC Logistics routing proposal <span aria-hidden="true">↗</span></a><a href="https://github.com/jessecoggins/cargo-network-optimization" rel="noreferrer" target="_blank">View GitHub repository <span aria-hidden="true">↗</span></a></div>
 </aside>
 </div>
