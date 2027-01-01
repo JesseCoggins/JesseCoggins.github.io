@@ -23,7 +23,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 | [styles.css](styles.css), [project-table.css](project-table.css) and [project-detail.css](project-detail.css) | Layout and responsive styles |
 | [editor-theme.css](editor-theme.css) | Colors, typography, mobile layout and print styles. Load this stylesheet last. |
 | [Project visuals](assets/project-visuals/) and [images](assets/images/) | Workbook views, charts, photos and slide excerpts |
-| [resume.html](resume.html) | Experience, education and certifications, maintained separately from the PDF |
+| [resume.html](resume.html) | Experience, education and certifications |
 | [404.html](404.html) | Missing-page handling with root-relative links for nested paths |
 | [sitemap.xml](sitemap.xml) and [robots.txt](robots.txt) | Search discovery |
 
@@ -36,8 +36,6 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 5. Check figures against the cited workbook, notebook or slide. Label the original result and any later evaluation separately. Include descriptive alt text and the image’s actual dimensions. Update the version query on changed assets, including their full-size links.
 6. Test a filtered address, browser Back and Forward, a phone layout, keyboard navigation and an unavailable catalog. With scripts disabled, the fallback should still lead to GitHub.
 
-## Résumé and link previews
-
-The PDF in `assets/resume/` remains public at its direct address while the download link is hidden. Check the PDF and HTML independently before enabling the link or publishing a new version.
+## Link previews
 
 For a new social preview, use a new image filename and update the Open Graph and Twitter image metadata wherever it appears. Check the rendered preview after deployment.
