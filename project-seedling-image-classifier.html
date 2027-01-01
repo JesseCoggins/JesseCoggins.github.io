@@ -113,7 +113,7 @@
 </figcaption>
 </figure>
 </section>
-<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>One correctly classified wheat image also appears in training. Excluding it leaves 474 of 712 correct with the same weights. The original class weights used all labels.</p><p>A separate training run removed exact duplicates and computed class weights from training labels alone. It got 570 of 712 correct (80.06%). Several things changed between runs, so the increase cannot be attributed to removing duplicates alone.</p></div>
+<div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>One correctly classified wheat image also appears in training. Excluding it leaves 474 of 712 correct with the same weights. The original class weights used all labels.</p><p>Two new training runs excluded exact duplicates and used only training labels to calculate class weights. With the same seed and the same 712 test images, the model got 570 right (80.06%) using two threads per TensorFlow operation and 458 (64.33%) using four. These runs do not establish that removing duplicates improved accuracy.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>
 <h2>What this makes easier to decide</h2>
