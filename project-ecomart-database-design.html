@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>EcoMart Relational + NoSQL Design</h1>
 <p class="detail-lede">Two complementary database designs for the EcoMart scenario: normalized PostgreSQL for transactional analytics and MongoDB collections for flexible product exploration.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by SQL" class="detail-tag" href="index.html?tag=SQL#projects">SQL</a>
 <a aria-label="Filter homepage projects by PostgreSQL" class="detail-tag" href="index.html?tag=PostgreSQL#projects">PostgreSQL</a>
 <a aria-label="Filter homepage projects by MongoDB" class="detail-tag" href="index.html?tag=MongoDB#projects">MongoDB</a>
@@ -66,7 +66,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Organizes transaction data for consistent reporting while supporting flexible product and member analysis in a document model.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>100K</strong><span>Sales records</span></div>
 <div class="detail-metric"><strong>5</strong><span>Normalized tables</span></div>
 <div class="detail-metric"><strong>2</strong><span>Database models</span></div>
@@ -128,11 +128,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

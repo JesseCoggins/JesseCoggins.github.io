@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Sentiment Analysis with BiLSTM</h1>
 <p class="detail-lede">A Bidirectional LSTM classifier that labels movie-review text as positive or negative, from tokenization and sequence preparation through held-out evaluation.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by NLP" class="detail-tag" href="index.html?tag=NLP#projects">NLP</a>
 <a aria-label="Filter homepage projects by Deep learning" class="detail-tag" href="index.html?tag=Deep%20learning#projects">Deep learning</a>
@@ -65,7 +65,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>A team considering feedback triage can use the test counts to judge how much reading the classifier would create.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>78.57%</strong><span>Accuracy on 98 test reviews</span></div>
 <div class="detail-metric"><strong>0.7789</strong><span>Positive-class F1</span></div>
 <div class="detail-metric"><strong>997</strong><span>Records after deduplication</span></div>
@@ -135,11 +135,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

@@ -21,7 +21,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 | [projects.json](projects.json) and [portfolio.js](portfolio.js) | Ordered records, validation, search, filters and sorting |
 | `project-*.html` | A page for each case, including context, results, figures and source links |
 | [styles.css](styles.css), [project-table.css](project-table.css) and [project-detail.css](project-detail.css) | Layout and responsive styles |
-| [editor-theme.css](editor-theme.css) | Colors, typography and mobile layout. Load this stylesheet last. |
+| [editor-theme.css](editor-theme.css) | Colors, typography, mobile layout and print styles. Load this stylesheet last. |
 | [Project visuals](assets/project-visuals/) and [images](assets/images/) | Workbook views, charts, photos and slide excerpts |
 | [resume.html](resume.html) | Experience, education and certifications, maintained separately from the PDF |
 | [404.html](404.html) | Missing-page handling with root-relative links for nested paths |

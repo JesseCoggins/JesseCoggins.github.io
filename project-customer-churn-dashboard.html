@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Customer Churn Dashboard</h1>
 <p class="detail-lede">An executive-facing Tableau dashboard that organizes churn by contract type, income, geography, and payment method, with interactive contract and state filters.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Tableau" class="detail-tag" href="index.html?tag=Tableau#projects">Tableau</a>
 <a aria-label="Filter homepage projects by KPI reporting" class="detail-tag" href="index.html?tag=KPI%20reporting#projects">KPI reporting</a>
 <a aria-label="Filter homepage projects by Segmentation" class="detail-tag" href="index.html?tag=Segmentation#projects">Segmentation</a>
@@ -64,7 +64,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>In this telecom course scenario, a retention team can use the dashboard to identify customer groups for an outreach experiment.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>26.50%</strong><span>Overall churn</span></div>
 <div class="detail-metric"><strong>$172.62</strong><span>Average monthly charge</span></div>
 <div class="detail-metric"><strong>4</strong><span>Focused visualizations</span></div>
@@ -137,11 +137,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

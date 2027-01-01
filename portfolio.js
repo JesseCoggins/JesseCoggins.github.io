@@ -274,7 +274,31 @@
     });
   }
 
-  function syncUrl(preserveAnchor) {
+  // Back or Forward can leave an edited entry before its timer fires.
+  const entryKey = () => window.navigation?.currentEntry?.key ?? location.href;
+  const unfinished = new Map();
+  let pendingSearch;
+  let lastSearchWrite = -Infinity;
+
+  function finishSearch() {
+    if (pendingSearch?.entry === entryKey()) syncUrl(false);
+  }
+
+  function syncUrl(preserveAnchor, typing = false) {
+    const entry = entryKey();
+    clearTimeout(pendingSearch?.timer);
+    pendingSearch = undefined;
+    // Filter immediately. Limit address changes during a burst of typing
+    // so WebKit can still save the final query in the history entry.
+    if (typing) {
+      const wait = 160 - (performance.now() - lastSearchWrite);
+      if (wait > 0) {
+        unfinished.set(entry, state.query);
+        pendingSearch = { entry, timer: setTimeout(finishSearch, wait) };
+        return;
+      }
+    }
+    unfinished.delete(entry);
     const params = new URLSearchParams();
     if (state.query) params.set("q", state.query);
     if (state.category !== "All projects") params.set("area", state.category);
@@ -287,13 +311,14 @@
     if (target === location.pathname + location.search + location.hash) return;
     try {
       history.replaceState(history.state, "", target);
+      lastSearchWrite = performance.now();
     } catch (error) {
       // Restricted or rate-limited history must not disable filtering.
       if (error.name !== "SecurityError") throw error;
     }
   }
 
-  function render(preserveAnchor = false) {
+  function render(preserveAnchor = false, typing = false) {
     if (!state.tags.size && state.match !== "all") {
       state.match = "all";
       matchButtons.forEach((button) =>
@@ -327,7 +352,7 @@
     renderCategories();
     renderTags();
     renderActiveFilters();
-    syncUrl(preserveAnchor);
+    syncUrl(preserveAnchor, typing);
     if (focusedTag) {
       const next = [...tagRoot.children].find((item) => item.dataset.tag === focusedTag && !item.hidden);
       (next || document.getElementById("show-more-tags")).focus();
@@ -354,8 +379,12 @@
 
   search.addEventListener("input", () => {
     state.query = search.value;
-    render();
+    render(false, true);
   });
+  search.addEventListener("change", finishSearch);
+  search.addEventListener("blur", finishSearch);
+  window.addEventListener("blur", finishSearch);
+  window.addEventListener("pagehide", finishSearch);
   tagSearch.addEventListener("input", () => {
     state.tagQuery = tagSearch.value;
     state.showAllTags = Boolean(state.tagQuery);
@@ -403,7 +432,7 @@
 
   function readFilters() {
     const params = new URLSearchParams(location.search);
-    search.value = (params.get("q") || "").replace(/[\r\n]+/g, " ");
+    search.value = (unfinished.get(entryKey()) ?? params.get("q") ?? "").replace(/[\r\n]+/g, " ");
     state.query = search.value;
     tagSearch.value = "";
     state.tagQuery = "";

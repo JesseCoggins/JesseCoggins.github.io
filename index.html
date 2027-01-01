@@ -69,9 +69,9 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
-<script defer="" src="portfolio.js?v=e233a7a901cc"></script>
+<script defer="" src="portfolio.js?v=d4ed6cc09dcf"></script>
 <link href="project-table.css?v=b0d22fa6f115" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/><noscript><style>.project-tools, #project-status, .project-table { display: none !important; }</style></noscript>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/><noscript><style>.project-tools, #project-status, .project-table { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#projects">Skip to projects</a>
@@ -112,7 +112,7 @@
 <h2 id="projects-heading"><span class="sr-only">Projects</span><span aria-hidden="true"><span class="kw">SELECT</span> * <span class="kw">FROM</span> projects;</span></h2>
 <p aria-live="polite" class="collection-count" id="result-count"></p>
 </div>
-<div aria-label="Search and filter projects" class="project-tools" hidden>
+<div aria-label="Search and filter projects" class="project-tools" role="search" hidden>
 <div class="search-sort-row">
 <label class="search-box">
 <span aria-hidden="true" class="clause">WHERE</span>
@@ -133,7 +133,7 @@
 <div class="filter-group filter-group--category">
 <span aria-hidden="true" class="clause">AND category =</span>
 <p class="filter-label sr-only">Project area</p>
-<div aria-label="Filter by project area" class="filter-list" id="category-filters"></div>
+<div aria-label="Filter by project area" class="filter-list" id="category-filters" role="group"></div>
 </div>
 
 
@@ -147,7 +147,7 @@
 </label>
 </div>
 <p class="tag-count-note">Counts reflect the current search and category, before other tags are applied.</p>
-<div aria-label="Filter by tags" class="filter-list tag-filter-list" id="tag-filters"></div>
+<div aria-label="Filter by tags" class="filter-list tag-filter-list" id="tag-filters" role="group"></div>
 <button class="show-more-tags" hidden="" id="show-more-tags" type="button">Show all tags</button>
 </div><div class="match-controls" hidden="" id="match-controls">
 <span>Match selected tags</span>
@@ -170,7 +170,7 @@
 <footer class="site-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · <span id="current-year">2026</span></span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="#top">Back to top ↑</a>
 </div>
 </footer>

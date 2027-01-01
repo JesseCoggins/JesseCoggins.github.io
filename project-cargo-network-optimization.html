@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Cargo Network Optimization</h1>
 <p class="detail-lede">A linear programming model that routes cargo across a multi-node network while meeting destination demand and respecting hub and focus-city capacity.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Operations research" class="detail-tag" href="index.html?tag=Operations%20research#projects">Operations research</a>
 <a aria-label="Filter homepage projects by Linear programming" class="detail-tag" href="index.html?tag=Linear%20programming#projects">Linear programming</a>
@@ -65,7 +65,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Compare feasible shipping plans and see how four direct rates change the minimum monthly cost.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>200,863.75</strong><span>Embedded rates</span></div>
 <div class="detail-metric"><strong>199,476.25</strong><span>Four direct rates included</span></div>
 <div class="detail-metric"><strong>133,747 tons</strong><span>Monthly demand</span></div>
@@ -125,11 +125,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

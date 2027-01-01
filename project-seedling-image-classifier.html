@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Seedling Image Classifier</h1>
 <p class="detail-lede">A convolutional neural network that classifies plant seedling images into 12 species, with a trained model artifact included for inference and inspection.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Computer vision" class="detail-tag" href="index.html?tag=Computer%20vision#projects">Computer vision</a>
 <a aria-label="Filter homepage projects by CNN" class="detail-tag" href="index.html?tag=CNN#projects">CNN</a>
@@ -65,7 +65,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Explores first-pass species sorting with expert review, while class-level scores show where labels are less reliable. Field-image performance was not tested.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>66.62%</strong><span>Original test accuracy</span></div>
 <div class="detail-metric"><strong>12</strong><span>Species classes</span></div>
 <div class="detail-metric"><strong>0.83</strong><span>Best class F1</span></div>
@@ -135,11 +135,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

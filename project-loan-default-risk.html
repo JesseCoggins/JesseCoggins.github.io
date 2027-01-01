@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Loan Default Risk Capstone</h1>
 <p class="detail-lede">A class-weighted Random Forest ranks records by the Status label in a historical loan file. The test results illustrate how many records a review team might need to examine.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Classification" class="detail-tag" href="index.html?tag=Classification#projects">Classification</a>
 <a aria-label="Filter homepage projects by Credit risk" class="detail-tag" href="index.html?tag=Credit%20risk#projects">Credit risk</a>
@@ -64,7 +64,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Compare the number of records flagged for review with the number of positive labels that the same rule misses.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>0.737</strong><span>Held-out ROC-AUC</span></div>
 <div class="detail-metric"><strong>26.5%</strong><span>Held-out recall</span></div>
 <div class="detail-metric"><strong>121,447</strong><span>Rows in modeling set</span></div>
@@ -127,11 +127,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Hospital Readmission Analysis</h1>
 <p class="detail-lede">A retrospective study of hospital records tests how strongly completed length of stay drives a readmission classifier and describes three patient groups.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by Healthcare" class="detail-tag" href="index.html?tag=Healthcare#projects">Healthcare</a>
 <a aria-label="Filter homepage projects by Risk stratification" class="detail-tag" href="index.html?tag=Risk%20stratification#projects">Risk stratification</a>
@@ -66,7 +66,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Check which information exists when a prediction is requested. This exercise uses data collected during a stay, including the eventual length of stay.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>0.999</strong><span>Retrospective ROC-AUC</span></div>
 <div class="detail-metric"><strong>97.9%</strong><span>Held-out classifier accuracy</span></div>
 <div class="detail-metric"><strong>k = 3</strong><span>Patient segments</span></div>
@@ -137,11 +137,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 

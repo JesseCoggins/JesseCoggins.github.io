@@ -379,3 +379,33 @@ a:hover { color: var(--ink); }
   .section-title-row { flex-direction: column; align-items: flex-start; gap: 2px; }
   .portfolio-home .section-title-row h2, .section-title-row h2 { font-size: 21px; }
 }
+
+/* Print and Save as PDF: dark text on white. The skip link has a fixed
+   position, so browsers would repeat it over the text on each sheet. */
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --paper-raised: #fff;
+    --bar: #fff;
+    --ink: #15171c;
+    --ink-soft: #2f3542;
+    --muted: #555d6b;
+    --line: #c9ced8;
+    --line-strong: #9aa2b1;
+    --line-no: #7a8291;
+    --sage: #6f3d94;
+    --sage-dark: #6f3d94;
+    --sage-pale: #f3edf8;
+    --rust: #a5432a;
+    --keyword: #6f3d94;
+    --string: #3f6b1c;
+    --number: #a5432a;
+    --link: #2852b0;
+  }
+  .skip-link, .project-tools, .detail-pagination { display: none; }
+  .record-finding p { color: var(--ink-soft); }
+  h1, h2, h3 { break-inside: avoid; }
+  .detail-label, h2 { break-after: avoid; }
+  .resume-item, .project-record, .project-figure, .detail-note, .detail-aside, footer { break-inside: avoid; }
+}

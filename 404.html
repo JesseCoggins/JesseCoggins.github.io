@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="/project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="/editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="/editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header" id="top">
@@ -49,9 +49,10 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="/index.html#top">Home ↑</a>
 </div>
 </footer>
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

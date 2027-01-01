@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=reference-theme-20261106" rel="stylesheet"/>
 <link href="project-detail.css?v=reference-theme-20261106" rel="stylesheet"/>
-<link href="editor-theme.css?v=20261231" rel="stylesheet"/>
+<link href="editor-theme.css?v=20270101" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to project summary</a>
@@ -50,7 +50,7 @@
 </div>
 <h1>Flight Delay Prediction Pipeline</h1>
 <p class="detail-lede">A reproducible regression workflow for estimating average departure delay, packaged with versioned data, tracked experiments, and a containerized prediction API.</p>
-<div aria-label="Project tags" class="detail-tags">
+<div aria-label="Project tags" class="detail-tags" role="group">
 <a aria-label="Filter homepage projects by Python" class="detail-tag" href="index.html?tag=Python#projects">Python</a>
 <a aria-label="Filter homepage projects by MLOps" class="detail-tag" href="index.html?tag=MLOps#projects">MLOps</a>
 <a aria-label="Filter homepage projects by DVC" class="detail-tag" href="index.html?tag=DVC#projects">DVC</a>
@@ -67,7 +67,7 @@
 <p class="detail-label" id="impact-heading">Business impact</p>
 <p>Compare the API’s estimates with a simple forecast before relying on them for schedule planning. This test excludes departures delayed by at least an hour.</p>
 </section>
-<div aria-label="Key project results" class="detail-metrics">
+<div aria-label="Key project results" class="detail-metrics" role="group">
 <div class="detail-metric"><strong>8.92 min</strong><span>Group-average RMSE</span></div>
 <div class="detail-metric"><strong>7.35 min</strong><span>Zero-delay RMSE</span></div>
 <div class="detail-metric"><strong>3.8</strong><span>Selected Ridge alpha</span></div>
@@ -119,7 +119,7 @@
 <dl class="detail-facts"><div class="detail-fact"><dt>Prediction target</dt><dd>Average departure delay in minutes</dd></div>
 <div class="detail-fact"><dt>Model</dt><dd>Ridge regression</dd></div>
 <div class="detail-fact"><dt>Delivery</dt><dd>DVC · MLflow · FastAPI · Docker · GitHub Actions</dd></div></dl>
-<div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/flight-delay-mlops/blob/main/docs/validation.md" rel="noreferrer" target="_blank">Review six API tests and Docker validation <span aria-hidden="true">↗</span></a><a href="https://github.com/jessecoggins/flight-delay-mlops" rel="noreferrer" target="_blank">View GitHub repository <span aria-hidden="true">↗</span></a></div>
+<div class="detail-resource-links"><a href="#project-visuals">See project visuals <span aria-hidden="true">↓</span></a><a href="https://github.com/JesseCoggins/flight-delay-mlops/blob/main/docs/validation.md" rel="noreferrer" target="_blank">Review the API tests and Docker validation <span aria-hidden="true">↗</span></a><a href="https://github.com/jessecoggins/flight-delay-mlops" rel="noreferrer" target="_blank">View GitHub repository <span aria-hidden="true">↗</span></a></div>
 </aside>
 </div>
 <nav aria-label="Other projects" class="detail-pagination">
@@ -129,11 +129,11 @@
 <footer class="detail-footer">
 <div class="container footer-inner">
 <a href="mailto:jessecoggins21@gmail.com">jessecoggins21@gmail.com <span aria-hidden="true">↗</span></a>
-<span>Jesse Coggins · 2026</span>
+<span>Jesse Coggins · <span id="current-year">2027</span></span>
 <a href="index.html#projects">All projects ↑</a>
 </div>
 </footer>
-
+<script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
 
