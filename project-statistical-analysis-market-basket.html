@@ -124,6 +124,11 @@
 <h2>Three models on 7,000 properties</h2>
 <p>The final price model uses square footage and school rating and explained 35.4% of training-set price variance. The size-only comparison explained 29.5%. The PCA regression explained 62.9% on its training set. A separate logistic model correctly classified 67.21% of held-out properties as luxury or non-luxury. The original PCA preprocessing used all 7,000 homes. Fitting it only on training data changed three-component test RMSE from $91,874 to $92,194 for the same 1,400 test homes.</p>
 </section>
+<section class="detail-section" id="simpler-model">
+<p class="detail-label">Simpler comparison</p>
+<h2>Why a simpler price model does better</h2>
+<p>The previous sale price alone gives a test RMSE of $84,831, against $91,874 for the PCA model. The PCA model had that price among its 13 inputs, but reducing them to three components blended it with weaker ones. A regression on all 13 inputs gives $82,046.</p>
+</section>
 <div class="detail-note" role="note"><p class="detail-label">Scope and context</p><p>Association-rule confidence is conditional on the observed baskets. The 1.13% support is useful context when judging how broadly a top rule may apply.</p></div>
 <section class="detail-section" style="margin-top:20px">
 <p class="detail-label">Business relevance</p>

@@ -91,6 +91,11 @@
 <li>The negative-review queue contained 47 reviews: 40 negative and 7 positive. It caught 40 of 54 negative reviews and missed 14.</li>
 <li>The trained Keras model is included in the repository so it can be inspected or loaded without retraining.</li></ul>
 </section>
+<section class="detail-section" id="simpler-model">
+<p class="detail-label">Simpler comparison</p>
+<h2>A simpler model does about as well</h2>
+<p>Naive Bayes, which only looks at which words appear, got 82 of the same 98 reviews right, against 77 for the neural network. With so few reviews, that gap could be chance. It does mean the neural network showed no advantage here, and about 800 training reviews may be too few for one.</p>
+</section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">Held-out errors and validation during training</h2>
