@@ -91,6 +91,11 @@
 <li>The tuned forest used its default decision rule. It flagged 1,380 records, including 787 with the default label and 593 without it. Another 2,186 positive labels went unflagged.</li>
 <li>The exercise estimates review volume at one threshold. The scores have not been calibrated as individual probabilities of loss.</li></ul>
 </section>
+<section class="detail-section" id="why-this-result">
+<p class="detail-label">Why this happened</p>
+<h2>Why the model misses so many</h2>
+<p>The forest flags a record only when its average score passes 50%, and about 74% of the positive records scored below that. A lower cutoff would catch more of them and raise more false alarms. The 0.737 ROC-AUC also shows that these 13 inputs only partly separate the two groups.</p>
+</section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">What the risk score means for an underwriter</h2>

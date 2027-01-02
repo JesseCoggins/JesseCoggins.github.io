@@ -93,6 +93,11 @@
 <li>The average estimate was 4.48 minutes. After a fresh fit, all 1,088 valid test requests returned predictions. That checks the API separately from the model’s accuracy.</li>
 <li>The API returns a route-and-schedule average, evaluated on later dates after grouping by destination and scheduled times. Individual flights and major disruptions can depart much later.</li></ul>
 </section>
+<section class="detail-section" id="why-this-result">
+<p class="detail-label">Why this happened</p>
+<h2>Why predicting zero delay did better</h2>
+<p>The model learned from January 1–22, when scheduled departures averaged about 4.7 minutes late. In the January 24–31 test they averaged about 0.4 minutes early. The model kept predicting delays of about 4.5 minutes. That shift accounts for about 90% of the gap in squared error.</p>
+</section>
 <section aria-labelledby="visuals-heading" class="detail-section project-visuals" id="project-visuals">
 <p class="detail-label">From the project</p>
 <h2 id="visuals-heading">Where the delay estimates miss</h2>
